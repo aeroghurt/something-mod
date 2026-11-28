@@ -2,11 +2,15 @@ package devghurt.something;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.registry.CompostableRegistry;
 import net.fabricmc.fabric.api.registry.FuelValueEvents;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+//import net.minecraft.world.item.component.Compostable;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -14,6 +18,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
@@ -50,7 +55,18 @@ public class ModItems {
             builder.add(ModItems.QUARK_GLUON_PLASMA, 120 * 20);
         });
 
-        CompostableRegistry.INSTANCE.add(ModItems.BONE_MARROW, 1.0f);
+        CreativeModeTabEvents.modifyOutputEvent(CUSTOM_CREATIVE_TAB_KEY).register(creativeTab -> {
+            creativeTab.accept(ModItems.QUARK_GLUON_PLASMA);
+        });
+
+//        CreativeModeTabEvents.modifyOutputEvent(CUSTOM_CREATIVE_TAB_KEY).register(creativeTab -> {
+//            creativeTab.accept(ModItems.BONE_MARROW);
+//        });
+//
+//        DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
+//            modifyContext.modify(ModItems.BONE_MARROW, (builder, provider, item) -> builder.set(DataComponents.COMPOSTABLE,
+//                    new Compostable(ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE)));
+//        });
     }
 
     public static final Consumable POISON_FOOD_CONSUMABLE_COMPONENT = Consumables.defaultFood()
@@ -79,9 +95,23 @@ public class ModItems {
             new Item.Properties()
     );
 
-    public static final Item BONE_MARROW = register(
-            ModItemIds.BONE_MARROW,
-            Item::new,
-            new Item.Properties()
-    );
+//    public static final Item BONE_MARROW = register(
+//            ModItemIds.BONE_MARROW,
+//            Item::new,
+//            new Item.Properties()
+//                    .compostable(ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE)
+//    );
+
+    public static final Holder<Potion> TATER_POTION =
+            Registry.registerForHolder(
+                    BuiltInRegistries.POTION,
+                    ModPotionIds.TATER_POTION,
+                    new Potion("tater",
+                            new MobEffectInstance(
+                                    MobEffects.SATURATION,
+                                    3600,
+                                    0
+                            )
+                    )
+            );
 }

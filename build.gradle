@@ -41,3 +41,9 @@ jar {
 		rename { "${it}_${project.name}"}
 	}
 }
+
+fabricApi {
+	configureDataGeneration() {
+		client = true
+	}
+}

@@ -15,5 +15,5 @@ public class ModItemIds {
 
     public static final ResourceKey<Item> QUARK_GLUON_PLASMA = create("quark_gluon_plasma");
 
-    public static final ResourceKey<Item> BONE_MARROW = create("bone_marrow");
+//    public static final ResourceKey<Item> BONE_MARROW = create("bone_marrow");
 }
