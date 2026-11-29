@@ -10,7 +10,7 @@ public class Main implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 	@Override
 	public void onInitialize() {
-		LOGGER.info("Hello Fabric world!");
+		LOGGER.info("not malware ><");
 		ModItems.initialize();
 	}
 	public static Identifier id(String path) {

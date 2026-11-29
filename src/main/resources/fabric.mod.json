@@ -13,9 +13,6 @@
     "main": [
       "devghurt.something.Main"
     ],
-    "fabric-datagen": [
-      "devghurt.something.datagen.SomethingModDataGenerator"
-    ]
   },
   "mixins": [
     "something.mixins.json"
