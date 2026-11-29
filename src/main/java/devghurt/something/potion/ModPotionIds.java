@@ -1,5 +1,6 @@
-package devghurt.something;
+package devghurt.something.potion;
 
+import devghurt.something.Main;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
