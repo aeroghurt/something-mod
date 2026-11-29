@@ -1,9 +1,0 @@
-.gradle/
-build/
-out/
-.idea/
-.vscode/
-*.DS_Store
-run/
-.wakatime-project
-.wakatime-project.save
